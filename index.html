@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>POS System Professional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Epilogue:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-brand">
+    <span class="brand-gem">⬡</span>
+    <span class="brand-name">POS SYSTEM</span>
+  </div>
+  <nav class="topbar-nav">
+    <button class="nav-tab active" data-view="pos">Shitje</button>
+    <button class="nav-tab" data-view="admin">Menaxhim</button>
+  </nav>
+  <div class="topbar-right">
+    <button id="theme-toggle" class="btn-theme">🌓 Tema</button>
+    <div class="topbar-clock" id="clock"></div>
+  </div>
+</header>
+
+<div class="app-view active" id="view-pos">
+  <div class="three-col">
+    <aside class="side-panel">
+      <div class="side-head">Kategoritë</div>
+      <div id="cat-list" class="cat-list"></div>
+    </aside>
+
+    <main class="main-content">
+      <div class="search-bar">
+        <input type="text" id="p-search" placeholder="Kërko produktin (F2)..."/>
+      </div>
+      <div class="prod-grid" id="prod-grid"></div>
+    </main>
+
+    <aside class="cart-panel">
+      <div class="cart-head">Shporta</div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-footer">
+        <div class="total-row"><span>Totali:</span><span id="cart-total">0 L</span></div>
+        <button class="btn-checkout" id="btn-pre-checkout">Konfirmo Shitjen</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="app-view" id="view-admin">
+  <div class="admin-container">
+
+    <!-- DASHBOARD U HOQ KËTU -->
+
+    <div class="admin-grid">
+      <section class="acard">
+        <div class="mhead">Menaxho Dyqanin</div>
+        <div class="mbody">
+          <h4 style="margin-bottom:10px; color:var(--accent)">Shto Produkt</h4>
+          <div class="field-g"><label>Emri i Produktit</label><input class="finput" id="ad-name" type="text"/></div>
+          <div class="field-g"><label>Zgjidh Kategorinë</label><select class="finput" id="ad-cat"></select></div>
+          <button class="btn-save" id="ad-save" style="margin-bottom:25px">Ruaj Produktin</button>
+          
+          <h4 style="margin-bottom:10px; color:var(--blue)">Kategori e Re</h4>
+          <div class="field-g"><label>Emri i Kategorisë</label><input class="finput" id="new-cat-name" type="text"/></div>
+          <button class="btn-save" id="btn-add-cat" style="background:var(--blue)">Shto Kategori</button>
+
+          <h4 style="margin-top:25px; margin-bottom:10px; color:var(--blue)">Lista e Kategorive</h4>
+          <table class="atable">
+            <thead><tr><th>Emri</th><th>Veprime</th></tr></thead>
+            <tbody id="admin-cat-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="acard full-w">
+        <div class="atc-head">
+          <h3>Lista e Produkteve</h3>
+          <div class="admin-actions">
+            <button class="btn-opt" id="btn-export">Export Excel</button>
+            <label class="btn-opt">Import <input type="file" id="btn-import" hidden accept=".csv"/></label>
+          </div>
+        </div>
+        <table class="atable">
+          <thead><tr><th>Emri</th><th>Kategoria</th><th>Veprime</th></tr></thead>
+          <tbody id="admin-tbody"></tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="ov-cart">
+  <div class="mcard">
+    <div class="mhead">Detajet: <span id="modal-product-name" style="color:var(--accent)"></span></div>
+    <div class="mbody">
+      <div class="field-g"><label>Sasia</label><input class="finput" id="ci-qty" type="number" value="1" min="1"/></div>
+      <div class="field-g"><label>Çmimi (Lek)</label><input class="finput" id="ci-price" type="number"/></div>
+      <div class="mactions">
+        <button class="btn-cancel" data-close="ov-cart">Anulo</button>
+        <button class="btn-save" id="ci-confirm">Shto në Shportë</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="ov-receipt">
+  <div class="mcard">
+    <div class="mhead">Fatura</div>
+    <div class="mbody">
+      <div id="receipt-body" class="receipt-area"></div>
+      <div class="mactions" style="flex-direction:column; gap:8px;">
+        <button class="btn-save" id="btn-finish-print" style="width:100%">Përfundo & Printo</button>
+        
+        <!-- BUTONI I RI -->
+        <button class="btn-save" id="btn-finish-noprint" style="width:100%; background:var(--blue)">
+          Përfundo pa printuar
+        </button>
+
+        <button id="btn-wa-share" style="width:100%; background:#25D366; color:white; border:none; padding:12px; border-radius:10px; cursor:pointer;">WhatsApp Share</button>
+        <button class="btn-cancel" data-close="ov-receipt" style="width:100%">Kthehu</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
